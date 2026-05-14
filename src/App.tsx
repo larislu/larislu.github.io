@@ -13,23 +13,28 @@ import Projects from "./pages/Projects";
 import Artwork from "./pages/Artwork";
 import NavBar from "./components/NavBar";
 
-// TODO
-// - refreshing on a non-root page 404s
-
 function App() {
   const [searchParams] = useSearchParams();
 
+  // https://stackoverflow.com/questions/56981230/how-to-redirect-old-react-router-hashrouter-with-the-to-browserrouter
+
   const renderPage = () => {
     const page = searchParams.get("page");
+
+    if (window.location.hash.startsWith("#/")) {
+      const hashPath = window.location.hash.slice(2); // remove "#/"
+      window.location.replace(`/?page=${hashPath}`);
+    }
+
     console.log("page", page);
     switch (page) {
-      case "/home":
+      case "home":
         return <Home />;
-      case "/resume":
+      case "resume":
         return <Resume />;
-      case "/projects":
+      case "projects":
         return <Projects />;
-      case "/artwork":
+      case "artwork":
         return <Artwork />;
       default:
         return <Home />;

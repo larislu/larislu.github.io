@@ -74,22 +74,22 @@ type PageInfo = {
 const Info: Record<Page, PageInfo> = {
   home: {
     name: "Home",
-    route: "/",
+    route: "home",
     icon: <RiHome4Line />,
   },
   resume: {
     name: "Resume",
-    route: "/resume",
+    route: "resume",
     icon: <RiPagesLine />,
   },
   projects: {
     name: "Projects",
-    route: "/projects",
+    route: "projects",
     icon: <RiRobot2Line />,
   },
   artwork: {
     name: "Artwork",
-    route: "/artwork",
+    route: "artwork",
     icon: <RiPaletteLine />,
   },
 };

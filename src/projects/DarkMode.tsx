@@ -26,8 +26,8 @@ const DarkMode = () => {
           </span>
           <span>
             I advocated for visual accessibility guidelines with color contrast,
-            making sure everything is accessible in both light mode and dark
-            mode.
+            making sure all screens and design system components pass WCAG standards
+            in both light and dark modes.
           </span>
         </div>
       </div>

@@ -2,7 +2,7 @@ import NavBarSpacer from "../components/NavBarSpacer";
 import styled from "styled-components";
 
 const Page = styled.div`
-  padding: 1em;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   align-items: center;

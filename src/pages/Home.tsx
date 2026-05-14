@@ -38,8 +38,8 @@ const Home = () => {
               <h2 className={styles.subHeader}>engineer && designer</h2>
               <span>
                 I sit in the Venn diagram between engineering and design. My
-                passion is for making accessible products with an effortless
-                user experience, regardless of complexity under the surface.
+                passion is making accessible products with an effortless user
+                experience, regardless of complexity under the surface.
               </span>
             </div>
             <span>
@@ -51,7 +51,7 @@ const Home = () => {
           <img
             className={styles.image}
             src={Hanfu}
-            alt="Picture of myself on top of a small mountain, facing away from the camera and towards the water."
+            alt="Photo of myself in a hanfu with cherry blossoms on the side."
           />
           <div className={styles.mobileOnly}>{SocialButtons}</div>
         </div>
