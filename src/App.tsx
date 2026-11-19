@@ -12,6 +12,7 @@ import Resume from "./pages/Resume";
 import Projects from "./pages/Projects";
 import Artwork from "./pages/Artwork";
 import NavBar from "./components/NavBar";
+import Sandbox from "./pages/sandbox/Sandbox";
 
 function App() {
   const [searchParams] = useSearchParams();
@@ -36,6 +37,8 @@ function App() {
         return <Projects />;
       case "artwork":
         return <Artwork />;
+      case "sandbox":
+        return <Sandbox />;
       default:
         return <Home />;
     }

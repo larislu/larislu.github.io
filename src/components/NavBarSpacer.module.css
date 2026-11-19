@@ -1,9 +1,7 @@
 .spacer {
   height: 91px;
-}
 
-@media (min-width: 510px) {
-  .spacer {
+  @media (min-width: 510px) {
     height: 60px;
   }
 }

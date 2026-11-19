@@ -1,0 +1,71 @@
+.embla {
+  margin: 0 auto;
+  width: 100%;
+}
+
+.emblaViewport {
+  overflow: hidden;
+  width: 100%;
+  border-radius: 8px;
+}
+
+.emblaContainer {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+}
+
+.emblaSlide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.imageRow {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+  gap: 1em;
+  width: 100dvh;
+
+  @media (min-width: 800px) {
+    flex-direction: row;
+    gap: 0;
+    width: 800px;
+  }
+
+  @media print {
+    width: 730px;
+    display: block;
+  }
+}
+
+.img {
+  width: 100%;
+  object-fit: contain;
+  min-width: 0;
+
+  @media (min-width: 800px) {
+    max-height: 400px;
+  }
+
+  @media print {
+    width: 365px;
+  }
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1em;
+}
+
+.button {
+  border-radius: 8px;
+  height: 32px;
+  width: 100px;
+  border: none;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -18,7 +18,7 @@ const Title = styled.div`
 
 const Card = styled.div`
   background-color: rgba(175, 216, 222, 0.7);
-  box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.2);
+  box-shadow: 0px 1px 5px rgb(30, 83, 91, 0.3);
   border-radius: 8px;
   display: flex;
   max-width: 100%;
