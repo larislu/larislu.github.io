@@ -1,4 +1,4 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import {
   BrowserRouter,
   HashRouter,
@@ -27,7 +27,6 @@ function App() {
       window.location.replace(`/?page=${hashPath}`);
     }
 
-    console.log("page", page);
     switch (page) {
       case "home":
         return <Home />;
@@ -36,7 +35,11 @@ function App() {
       case "projects":
         return <Projects />;
       case "artwork":
-        return <Artwork />;
+        return (
+          <Suspense fallback={null}>
+            <Artwork />
+          </Suspense>
+        );
       case "sandbox":
         return <Sandbox />;
       default:

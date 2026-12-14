@@ -1,14 +1,7 @@
-import styled from "styled-components";
 import DarkModeTokens from "../assets/projects/dark-mode-tokens.png";
 import DarkModeSettings from "../assets/projects/dark-mode-settings.png";
 import ProjectImages from "../components/ProjectImages";
 import styles from "./projects.module.css";
-
-const Content = styled.div`
-  display: flex;
-  flex-direction: column;
-  padding: 2em 1em;
-`;
 
 const DarkMode = () => {
   return (

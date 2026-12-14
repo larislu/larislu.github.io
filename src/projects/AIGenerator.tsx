@@ -1,4 +1,3 @@
-import styled from "styled-components";
 import useEmblaCarousel from "embla-carousel-react";
 import {
   RiArrowLeftLine,
@@ -9,106 +8,48 @@ import {
 import ModelGeneratorImage from "../assets/projects/model-generator-image.png";
 import { useFullWindow } from "../components/ProjectImages";
 import styles from "./projects.module.css";
-
-const Content = styled.div`
-  display: flex;
-  flex-direction: column;
-  padding: 2em 1em;
-`;
-
-const Video = styled.video`
-  width: 100%;
-  object-fit: contain;
-  min-width: 0;
-
-  @media (min-width: 800px) {
-    max-height: 400px;
-  }
-
-  @media print {
-    width: 365px;
-  }
-`;
-
-const Embla = styled.div`
-  margin: 0 auto;
-  width: 100%;
-`;
-
-const ImageRow = styled.div`
-  display: flex;
-  flex-direction: column;
-  border-radius: 8px 8px 0 0;
-  overflow: hidden;
-  gap: 1em;
-  width: 100dvh;
-
-  @media (min-width: 800px) {
-    flex-direction: row;
-    gap: 0;
-    width: 800px;
-  }
-
-  @media print {
-    width: 730px;
-    display: block;
-  }
-`;
-
-const Image = styled.img`
-  width: 100%;
-  object-fit: contain;
-  min-width: 0;
-
-  @media (min-width: 800px) {
-    max-height: 400px;
-  }
-
-  @media print {
-    width: 365px;
-  }
-`;
-
-const EmblaViewport = styled.div`
-  overflow: hidden;
-  width: 100%;
-  border-radius: 8px;
-`;
-
-const EmblaContainer = styled.div`
-  display: flex;
-  touch-action: pan-y pinch-zoom;
-`;
-
-const EmblaSlide = styled.div`
-  flex: 0 0 100%;
-  min-width: 0;
-`;
+import aiStyles from "./AIGenerator.module.css";
 
 const AIGenerator = () => {
   const isFullSized = useFullWindow();
 
   const miniEmbla = (
-    <Embla>
-      <EmblaViewport>
-        <EmblaContainer>
-          <EmblaSlide>
-            <Video src="/videos/model-generator-vid.mp4" loop muted controls />
-          </EmblaSlide>
-        </EmblaContainer>
-      </EmblaViewport>
-    </Embla>
+    <div className={aiStyles.embla}>
+      <div className={aiStyles.emblaViewport}>
+        <div className={aiStyles.emblaContainer}>
+          <div className={aiStyles.emblaSlide}>
+            <video
+              className={aiStyles.video}
+              src="/videos/model-generator-vid.mp4"
+              loop
+              muted
+              controls
+            />
+          </div>
+        </div>
+      </div>
+    </div>
   );
 
   return (
     <>
       {isFullSized ? (
-        <ImageRow>
+        <div className={aiStyles.imageRow}>
           <>
-            <Image src={ModelGeneratorImage} />
-            <Video src="/videos/model-generator-vid.mp4" loop muted controls />
+            <img
+              className={aiStyles.image}
+              src={ModelGeneratorImage}
+              alt="AI Model Generator in Scenes"
+            />
+            <video
+              className={aiStyles.video}
+              src="/videos/model-generator-vid.mp4"
+              loop
+              muted
+              controls
+            />
           </>
-        </ImageRow>
+        </div>
       ) : (
         miniEmbla
       )}

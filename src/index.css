@@ -1,22 +1,67 @@
+/* Site colors. Dark mode follows the system setting unless the nav toggle
+   (components/ThemeToggle) sets data-theme on <html>. Every color needs a light
+   and a dark value. */
+:root {
+  --bg: #ebf8fa;
+  --card: rgba(175, 216, 222, 0.7);
+  --shadow: rgb(30 83 91 / 0.3);
+  --text: #011c21;
+  --link: #083941;
+  --link-hover: #346269;
+  /* Used by the theme toggle and the sandbox tools. */
+  --surface: #ffffff;
+  --border: #afd8de;
+  --accent: #1e535b;
+  --muted: #4b6b70;
+  --on-accent: #ffffff;
+
+  color-scheme: light dark;
+}
+
+/* screen only, so printing (e.g. the resume) always uses the light colors. */
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1b1e;
+    --card: rgba(46, 96, 105, 0.45);
+    --shadow: rgb(0 0 0 / 0.45);
+    --text: #dcedf0;
+    --link: #8fd0da;
+    --link-hover: #bfe6ec;
+    --surface: #15282c;
+    --border: #2c4a50;
+    --accent: #8fd0da;
+    --muted: #9ab8bd;
+    --on-accent: #0d1b1e;
+  }
+}
+@media screen {
+  :root[data-theme="dark"] {
+    --bg: #0d1b1e;
+    --card: rgba(46, 96, 105, 0.45);
+    --shadow: rgb(0 0 0 / 0.45);
+    --text: #dcedf0;
+    --link: #8fd0da;
+    --link-hover: #bfe6ec;
+    --surface: #15282c;
+    --border: #2c4a50;
+    --accent: #8fd0da;
+    --muted: #9ab8bd;
+    --on-accent: #0d1b1e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
 body {
   margin: 0;
-  font-family:
-    "Ubuntu",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    "Roboto",
-    "Oxygen",
-    "Cantarell",
-    "Fira Sans",
-    "Droid Sans",
-    "Helvetica Neue",
-    sans-serif;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #ebf8fa;
+  background-color: var(--bg);
   line-height: 1.35em;
-  color: #011c21;
+  color: var(--text);
 }
 
 h1,
@@ -33,6 +78,10 @@ h1 {
   line-height: 1.1em;
 }
 
+h2 {
+  opacity: 0.8;
+}
+
 h3 {
   font-family: "IBM Plex Sans", system-ui;
   font-weight: 500;
@@ -41,42 +90,32 @@ h3 {
   letter-spacing: 0.02em;
 }
 
-/* li {
-  font-family: "Special Elite", system-ui;
-  font-weight: 400;
-  font-style: normal;
-} */
-
 a {
-  color: #083941;
+  color: var(--link);
   text-underline-offset: 4px;
   cursor: default;
 
   &:hover {
-    color: #346269;
+    color: var(--link-hover);
   }
 }
 
 button {
   background-color: transparent;
   border: none;
-  font-family: "IBM Plex Sans", serif;
   font-size: 16px;
-  letter-spacing: 0.02em;
-  color: #011c21;
+  color: var(--text);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
 
   &:hover {
-    color: #346269;
+    color: var(--link-hover);
   }
 }
 
 div,
 span {
-  /* font-family: "Montserrat", sans-serif; */
-  font-family: "IBM Plex Sans", serif;
   font-style: normal;
   cursor: default;
-  letter-spacing: 0.02em;
 }
 
 @media print {

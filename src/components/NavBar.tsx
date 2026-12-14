@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   BrowserRouter,
   Route,
@@ -6,57 +6,16 @@ import {
   Routes,
   useSearchParams,
 } from "react-router-dom";
-import styled from "styled-components";
 import {
+  RiArrowDownSLine,
   RiHome4Line,
   RiPagesLine,
   RiPaletteLine,
-  RiRobot2Line,
+  RiFolderImageLine,
 } from "@remixicon/react";
 import styles from "./NavBar.module.css";
-
-const Links = styled.ul`
-  width: 100dvw;
-  position: fixed;
-  top: 0;
-  font-size: 18px;
-  display: flex;
-  gap: 16px;
-  list-style-type: none;
-  justify-content: center;
-  padding: 0;
-  margin-block: 0;
-  background-color: #ebf8fa;
-  z-index: 10;
-
-  @media (min-width: 380px) {
-    gap: 28px;
-  }
-
-  @media print {
-    display: none;
-  }
-`;
-
-// const Gradient = styled.div`
-//   position: fixed;
-//   top: 56px;
-//   background: linear-gradient(180deg, #ebf8fa 0%, transparent 100%);
-//   height: 4px;
-//   width: 100dvw;
-// `;
-
-const NavButton = styled.button`
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-block: 18px;
-  align-items: center;
-
-  @media (min-width: 510px) {
-    flex-direction: row;
-  }
-`;
+import { ThemeToggle } from "./ThemeToggle";
+import { defaultToolId, toolList } from "../pages/sandbox/toolList";
 
 const enum Page {
   home = "home",
@@ -83,41 +42,126 @@ const Info: Record<Page, PageInfo> = {
     icon: <RiPagesLine />,
   },
   projects: {
-    name: "Projects",
+    name: "Design",
     route: "projects",
-    icon: <RiRobot2Line />,
+    icon: <RiFolderImageLine />,
   },
   artwork: {
-    name: "Artwork",
-    route: "artwork",
+    name: "Sandbox",
+    route: "sandbox",
     icon: <RiPaletteLine />,
   },
 };
 
 const pages = [Page.home, Page.resume, Page.projects, Page.artwork];
 
+// The Sandbox entry opens a menu of its tools instead of going straight to it.
+const SandboxMenu = ({ active }: { active: boolean }) => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [open, setOpen] = useState(false);
+  const itemRef = useRef<HTMLLIElement>(null);
+  const activeTool = active
+    ? (searchParams.get("tool") ?? defaultToolId)
+    : null;
+
+  // Close on a click outside the menu or on Escape.
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (!itemRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  const info = Info[Page.artwork];
+
+  return (
+    <li
+      ref={itemRef}
+      className={styles.menuItem}
+      // Hover opens it for a mouse; touch and keyboard use the button.
+      onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}
+    >
+      <button
+        className={`${styles.navButton} ${active ? styles.active : ""}`}
+        aria-haspopup="true"
+        aria-expanded={open}
+        aria-controls="sandbox-menu"
+        onClick={() => setOpen((o) => !o)}
+      >
+        {info.icon}
+        {info.name}
+        <RiArrowDownSLine
+          size={16}
+          className={`${styles.chevron} ${open ? styles.chevronOpen : ""}`}
+        />
+      </button>
+      {open && (
+        <ul id="sandbox-menu" className={styles.menu}>
+          {toolList.map(
+            (tool) =>
+              !tool?.hidden && (
+                <li key={tool.id}>
+                  <button
+                    className={styles.menuButton}
+                    aria-current={tool.id === activeTool ? "page" : undefined}
+                    onClick={() => {
+                      setSearchParams({ page: info.route, tool: tool.id });
+                      setOpen(false);
+                    }}
+                  >
+                    {tool.label}
+                  </button>
+                </li>
+              ),
+          )}
+        </ul>
+      )}
+    </li>
+  );
+};
+
 const NavBar = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const currentPage = searchParams.get("page");
 
   return (
     <>
       <nav>
         <ul className={styles.links}>
-          {pages.map((page) => (
-            <li key={Info[page].name}>
-              <button
-                className={styles.navButton}
-                onClick={() => setSearchParams({ page: Info[page].route })}
-                disabled={searchParams.get("page") === Info[page].route}
-              >
-                {Info[page].icon}
-                {Info[page].name}
-              </button>
-            </li>
-          ))}
+          {pages.map((page) =>
+            page === Page.artwork ? (
+              <SandboxMenu
+                key={Info[page].name}
+                active={currentPage === Info[page].route}
+              />
+            ) : (
+              <li key={Info[page].name}>
+                <button
+                  className={styles.navButton}
+                  onClick={() => setSearchParams({ page: Info[page].route })}
+                  disabled={currentPage === Info[page].route}
+                >
+                  {Info[page].icon}
+                  {Info[page].name}
+                </button>
+              </li>
+            ),
+          )}
+          <li className={styles.toggleItem}>
+            <ThemeToggle />
+          </li>
         </ul>
       </nav>
-      {/* <Gradient /> */}
     </>
   );
 };

@@ -1,14 +1,7 @@
-import styled from "styled-components";
 import DemoLibrary from "../assets/projects/demo-library.png";
 import DemoTooltip from "../assets/projects/demo-tooltip.png";
 import ProjectImages from "../components/ProjectImages";
 import styles from "./projects.module.css";
-
-const Content = styled.div`
-  display: flex;
-  flex-direction: column;
-  padding: 2em 1em;
-`;
 
 const DemoCaptures = () => {
   return (

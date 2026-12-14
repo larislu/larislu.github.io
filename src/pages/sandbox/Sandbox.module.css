@@ -1,101 +1,111 @@
-.container {
+.page {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  gap: 8px;
+  line-height: 1.5em;
+  gap: 1em;
 }
 
-.about {
+.title {
   display: flex;
   flex-direction: column;
-  background-color: rgba(175, 216, 222, 0.7);
+  align-items: center;
+}
+
+.card {
+  background-color: var(--card);
+  box-shadow: 0px 1px 5px var(--shadow);
   border-radius: 8px;
-  box-shadow: 0px 1px 5px rgb(30, 83, 91, 0.3);
-  margin: 0 16px 16px 16px;
-}
-
-.body {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  max-width: 700px;
-  gap: 2em;
+  max-width: 1000px;
+  margin-block: 1em;
+  padding: 16px 32px 32px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
   padding: 32px;
 }
 
-.description {
+.header {
   display: flex;
   flex-direction: column;
-  gap: 1em;
-  max-width: 480px;
-}
-
-.image {
-  height: 350px;
-  border-radius: 8px;
-  box-shadow: 0px 1px 5px rgb(30, 83, 91, 0.3);
-}
-
-.social {
-  display: flex;
-  flex-direction: row;
   gap: 0.5em;
-  padding-top: 1em;
-}
-
-.button {
-  display: flex;
   align-items: center;
-  padding: 0.5em 0.5em 0.5em 0;
-  gap: 6px;
-  text-decoration: none;
 }
 
-.footer {
-  font-size: 12px;
-  align-self: flex-end;
+.about {
+  text-align: center;
 }
 
-.webOnly {
-  display: none;
+.aboutToggle {
+  font: inherit;
+  color: inherit;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
 }
 
-.mobileOnly {
-  display: block;
+/* Animate height via grid rows (0fr -> 1fr) so it works with auto-height content.
+   Keep display: grid in both states, or the row transition can't run. */
+.aboutBody {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.3s ease,
+    opacity 0.3s ease;
+  max-width: 440px;
+  text-align: left;
+  background-color: var(--card);
+  box-shadow: 0px 1px 5px var(--shadow);
+  border-radius: 8px;
 }
 
-@media (min-width: 700px) {
-  .container {
-    height: calc(100dvh - 120px);
-    padding: 0 1em;
+.aboutBody > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Padding lives inside the clipped wrapper so the collapsed height is truly 0. */
+.aboutInner {
+  padding: 8px 16px 16px;
+}
+
+.about[data-open="true"] .aboutBody {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.aboutBody p {
+  margin: 0.5em 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aboutToggle::before,
+  .aboutBody {
+    transition: none;
   }
-
-  .body {
-    flex-direction: row;
-    gap: 2em;
-  }
-
-  .description {
-    max-width: 700px;
-  }
-
-  .webOnly {
-    display: block;
-  }
-
-  .mobileOnly {
-    display: none;
-  }
 }
 
-.square {
-  width: 64px;
-  height: 64px;
-  border: 1px solid black;
+.team {
+  margin-top: 1em;
+  margin-bottom: 0;
 }
 
-.row {
+.list {
+  margin: 0;
+  line-height: 1.25em;
   display: flex;
-  gap: 4px;
+  flex-direction: column;
+  gap: 0.5em;
+  padding: 16px 24px;
+}
+
+h1 {
+  margin-bottom: 0;
 }

@@ -1,123 +1,68 @@
+import "./toolbox.css";
 import styles from "./Sandbox.module.css";
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import NavBarSpacer from "../../components/NavBarSpacer";
+import { toolComponents } from "./tabs";
+import { defaultToolId, isToolId, toolList } from "./toolList";
+import { TOOLBOX_ROOT_ID } from "./toolboxRoot";
+import { RiArrowDropDownLine } from "@remixicon/react";
+import { RiArrowDropRightLine } from "@remixicon/react";
 
-type Square = "x" | "o" | "";
-
-const Square = ({ value, onClick }: { value: Square; onClick: () => void }) => {
-  return (
-    <button className={styles.square} onClick={onClick} disabled={value !== ""}>
-      {value}
-    </button>
-  );
-};
-
+// Personal tools, picked from the Sandbox menu in the NavBar. The active tool is
+// kept in ?tool= so it survives reloads and can be linked, alongside ?page=sandbox.
 const Sandbox = () => {
-  const [tictactoe, setTictactoe] = useState<Square[]>([
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-  ]);
-  const [player, setPlayer] = useState<"x" | "o">("x");
-  const [victor, setVictor] = useState<Square>("");
+  const [searchParams] = useSearchParams();
+  const toolParam = searchParams.get("tool");
+  const activeId = isToolId(toolParam) ? toolParam : defaultToolId;
+  const Tool = toolComponents[activeId];
+  const label = toolList.find((t) => t.id === activeId)?.label;
+  const [aboutOpen, setAboutOpen] = useState(false);
 
-  const clickSquare = (index: number) => {
-    const newBoard = [...tictactoe];
-    newBoard[index] = player;
-    setTictactoe(newBoard);
-    const hasVictor = checkVictor(newBoard);
-    if (hasVictor) {
-      setVictor(player);
-      return;
-    }
-    setPlayer(player === "x" ? "o" : "x");
-  };
-
-  const checkVictor = (tictactoe: Square[]) => {
-    console.log("checkVictor");
-    if (
-      tictactoe[0] === tictactoe[1] &&
-      tictactoe[1] === tictactoe[2] &&
-      tictactoe[0] !== ""
-    ) {
-      return true;
-    }
-    if (
-      tictactoe[3] === tictactoe[4] &&
-      tictactoe[4] === tictactoe[5] &&
-      tictactoe[3] !== ""
-    ) {
-      return true;
-    }
-    if (
-      tictactoe[6] === tictactoe[7] &&
-      tictactoe[7] === tictactoe[8] &&
-      tictactoe[6] !== ""
-    ) {
-      return true;
-    }
-    if (
-      tictactoe[0] === tictactoe[3] &&
-      tictactoe[3] === tictactoe[6] &&
-      tictactoe[0] !== ""
-    ) {
-      return true;
-    }
-    if (
-      tictactoe[1] === tictactoe[4] &&
-      tictactoe[4] === tictactoe[7] &&
-      tictactoe[1] !== ""
-    ) {
-      return true;
-    }
-    if (
-      tictactoe[2] === tictactoe[5] &&
-      tictactoe[5] === tictactoe[8] &&
-      tictactoe[2] !== ""
-    ) {
-      return true;
-    }
-    if (
-      tictactoe[0] === tictactoe[4] &&
-      tictactoe[4] === tictactoe[8] &&
-      tictactoe[0] !== ""
-    ) {
-      return true;
-    }
-    if (
-      tictactoe[2] === tictactoe[4] &&
-      tictactoe[4] === tictactoe[6] &&
-      tictactoe[2] !== ""
-    ) {
-      return true;
-    }
-    return false;
-  };
-
+  // return (
+  //   <div id={TOOLBOX_ROOT_ID} className="toolbox">
+  //     <NavBarSpacer />
+  //     <h1>tool sandbox</h1>
+  //     <div className={styles.app}>
+  //       <main>
+  //         <Tool />
+  //       </main>
+  //     </div>
+  //   </div>
+  // );
   return (
-    <div className={styles.container}>
-      <div className={styles.row}>
-        <Square value={tictactoe[0]} onClick={() => clickSquare(0)} />
-        <Square value={tictactoe[1]} onClick={() => clickSquare(1)} />
-        <Square value={tictactoe[2]} onClick={() => clickSquare(2)} />
+    <div id={TOOLBOX_ROOT_ID} className={styles.page}>
+      <NavBarSpacer />
+      <div className={styles.header}>
+        <h1>tool sandbox</h1>
+        <div className={styles.about} data-open={aboutOpen}>
+          <button
+            type="button"
+            className={styles.aboutToggle}
+            aria-expanded={aboutOpen}
+            aria-controls="sandbox-about"
+            onClick={() => setAboutOpen((o) => !o)}
+          >
+            {aboutOpen ? <RiArrowDropDownLine /> : <RiArrowDropRightLine />}
+            What is this?
+          </button>
+          <div id="sandbox-about" className={styles.aboutBody}>
+            <div>
+              <div className={styles.aboutInner}>
+                <p>These are pages are basically my code playground.</p>
+                <p>
+                  If there's something I want to build for whatever reason
+                  (personal usage, learning, testing, etc), I throw it here.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div className={styles.row}>
-        <Square value={tictactoe[3]} onClick={() => clickSquare(3)} />
-        <Square value={tictactoe[4]} onClick={() => clickSquare(4)} />
-        <Square value={tictactoe[5]} onClick={() => clickSquare(5)} />
+      <div className={styles.card}>
+        <h2>{label}</h2>
+        <Tool />
       </div>
-      <div className={styles.row}>
-        <Square value={tictactoe[6]} onClick={() => clickSquare(6)} />
-        <Square value={tictactoe[7]} onClick={() => clickSquare(7)} />
-        <Square value={tictactoe[8]} onClick={() => clickSquare(8)} />
-      </div>
-      <div>player {player}</div>
-      <div>victor {victor}</div>
     </div>
   );
 };

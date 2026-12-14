@@ -3,110 +3,44 @@ import AIGenerator from "../projects/AIGenerator";
 import DarkMode from "../projects/DarkMode";
 import DemoCaptures from "../projects/DemoCaptures";
 import MBot from "../projects/MBot";
-import styled from "styled-components";
+import styles from "./Projects.module.css";
 // import { RiGithubLine, RiLinkedinBoxFill, RiMailFill } from "@remixicon/react";
-
-const Page = styled.div`
-  padding: 1em;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  line-height: 1.45em;
-  text-align: center;
-`;
-
-const Card = styled.div`
-  background-color: rgba(175, 216, 222, 0.7);
-  box-shadow: 0px 1px 5px rgb(30, 83, 91, 0.3);
-  border-radius: 8px;
-  display: flex;
-  flex-direction: column;
-  max-width: 800px;
-  text-align: start;
-
-  @media print {
-    width: 730px;
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-  }
-`;
-
-const PolycamProjects = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 2em;
-`;
-
-const OtherProjects = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 1em;
-`;
-
-const Footer = styled.div`
-  font-size: 14px;
-  line-height: 18px;
-  text-align: start;
-  max-width: 800px;
-
-  @media print {
-    width: 725px;
-    display: block;
-    margin: 0 auto;
-  }
-`;
-
-const Github = styled.a`
-  padding: 6px 0;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-`;
-
-const PrintOnly = styled.div`
-  display: none;
-  @media print {
-    display: block;
-    width: 725px;
-    text-align: start;
-  }
-`;
 
 const Projects = () => {
   return (
-    <Page>
+    <div className={styles.page}>
       <NavBarSpacer />
-      <h1>my project portfolio.</h1>
-      <PrintOnly>
+      <h1>design project portfolio</h1>
+      <div className={styles.printOnly}>
         This is a printed PDF copy of this page. My portfolio is best viewed as
         an website at LarisLu.github.io
-      </PrintOnly>
+      </div>
       <h2>polycam design projects</h2>
-      <PolycamProjects>
-        <Card>
+      <div className={styles.polycamProjects}>
+        <div className={styles.card}>
           <AIGenerator />
-        </Card>
-        <Card>
+        </div>
+        <div className={styles.card}>
           <DarkMode />
-        </Card>
-        <Card>
+        </div>
+        <div className={styles.card}>
           <DemoCaptures />
-        </Card>
-      </PolycamProjects>
+        </div>
+      </div>
       <h2>other fun projects</h2>
-      <OtherProjects>
-        <Card>
+      <div className={styles.otherProjects}>
+        <div className={styles.card}>
           <MBot />
-        </Card>
-        {/* <Footer>
+        </div>
+        {/* <div className={styles.footer}>
           {`(Also, one of my projects is creating this website from scratch with React! This page has a different experience on desktop vs mobile. It's also printable as a PDF. Check it out if you're curious.)`}{" "}
-          <Github href="https://github.com/larislu/larislu.github.io">
+          <a className={styles.github} href="https://github.com/larislu/larislu.github.io">
             <RiGithubLine size={18} />
             GitHub
-          </Github>
-        </Footer> */}
-      </OtherProjects>
-    </Page>
+          </a>
+        </div> */}
+      </div>
+    </div>
   );
 };
 

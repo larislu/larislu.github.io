@@ -1,0 +1,23 @@
+/* The toolbox's fonts and element styles, scoped to .toolbox so they don't leak
+   into the rest of the site. Colors come from the site palette in src/index.css.
+   The site's element styles in src/index.css skip .toolbox descendants; the
+   .toolbox rule below overrides the ones that reach the wrapper itself. */
+
+.toolbox {
+  min-height: 100dvh;
+  font-style: normal;
+  line-height: 1.5;
+  letter-spacing: normal;
+  cursor: auto;
+  color: var(--text);
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+}
+
+:where(.toolbox),
+:where(.toolbox) *,
+:where(.toolbox) *::before,
+:where(.toolbox) *::after {
+  box-sizing: border-box;
+}

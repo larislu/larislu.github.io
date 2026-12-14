@@ -1,0 +1,74 @@
+.tool h2 {
+  margin: 0 0 16px;
+  font-size: 1.35rem;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 64px);
+  margin-bottom: 8px;
+}
+
+.square {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  font: inherit;
+  font-size: 24px;
+  color: var(--text);
+  background: none;
+  border: 0;
+  border-right: 1px solid var(--text);
+  border-bottom: 1px solid var(--text);
+  cursor: pointer;
+}
+.square:disabled {
+  cursor: default;
+}
+.square:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+}
+.square:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.square:nth-child(4n) {
+  border-right: 0;
+}
+
+.square:nth-last-child(-n + 4) {
+  border-bottom: 0;
+}
+
+.status {
+  min-height: 1.5em;
+  color: var(--muted);
+}
+
+.resetButton {
+  margin-top: 8px;
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+}
+.resetButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

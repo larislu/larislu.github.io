@@ -1,80 +1,31 @@
 import NavBarSpacer from "../components/NavBarSpacer";
-import styled from "styled-components";
-
-const Page = styled.div`
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  line-height: 1.5em;
-  gap: 1em;
-`;
-
-const Title = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-`;
-
-const Card = styled.div`
-  background-color: rgba(175, 216, 222, 0.7);
-  box-shadow: 0px 1px 5px rgb(30, 83, 91, 0.3);
-  border-radius: 8px;
-  display: flex;
-  max-width: 100%;
-  max-width: 800px;
-  margin-bottom: 1em;
-`;
-
-const Content = styled.div`
-  display: flex;
-  flex-direction: column;
-  padding: 32px;
-`;
-
-const Header = styled.h2`
-  margin: 0;
-`;
-
-const Team = styled.h3`
-  margin-top: 1em;
-  margin-bottom: 0;
-`;
-
-const List = styled.ul`
-  margin: 0;
-  line-height: 1.25em;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5em;
-  padding: 16px 24px;
-`;
+import styles from "./Resume.module.css";
 
 const Resume = () => {
   return (
-    <Page>
-      <Title>
+    <div className={styles.page}>
+      <div className={styles.title}>
         <NavBarSpacer />
-        <h1>my resume.</h1>
+        <h1>resume</h1>
         <a
           target="_blank"
           href="https://drive.google.com/file/d/10LWTCsZbNqKGp9IX8icex26FPBN7XRQJ/view?usp=sharing"
         >
           View as PDF
         </a>
-      </Title>
-      <Card>
-        <Content>
-          <Header>
+      </div>
+      <div className={styles.card}>
+        <div className={styles.content}>
+          <h2 className={styles.header}>
             Software Engineer @ <a href="https://poly.cam/">Polycam</a>
-          </Header>
+          </h2>
           <span>
             App that uses AI-assisted photogrammetry and LiDAR to create 3D
             models.
           </span>
-          <Team>Fullstack Team</Team>
+          <h3 className={styles.team}>Fullstack Team</h3>
           <span>Nov 2022 - Mar 2026</span>
-          <List>
+          <ul className={styles.list}>
             <li>
               Created the UI of critical user flows from scratch, such as the
               login/sign-up screens and library bulk deletion, for our
@@ -105,24 +56,24 @@ const Resume = () => {
               designer, going through the whole process from competitor
               research, design critique, to engineering handoff.
             </li>
-          </List>
+          </ul>
           <span>
             Skills: TypeScript, React, React Native, Figma, HTML/CSS, Firebase,
             Git
           </span>
-        </Content>
-      </Card>
-      <Card>
-        <Content>
-          <Header>
+        </div>
+      </div>
+      <div className={styles.card}>
+        <div className={styles.content}>
+          <h2 className={styles.header}>
             Software Engineer @ <a href="https://www.compass.com/">Compass</a>
-          </Header>
+          </h2>
           <span>
             Real estate brokerage with an end-to-end workflow platform.
           </span>
-          <Team>Transaction Management, Offers Team</Team>
+          <h3 className={styles.team}>Transaction Management, Offers Team</h3>
           <span>Oct 2021 - Sep 2022</span>
-          <List>
+          <ul className={styles.list}>
             <li>
               Delivered tools that assist both buyer and seller agents in
               managing transactions and offers under the Compass brokerage,
@@ -140,10 +91,10 @@ const Resume = () => {
               regularly on-call, diagnosing issues and writing post-mortems for
               incidents.
             </li>
-          </List>
-          <Team>Insights & Analytics Team</Team>
+          </ul>
+          <h3 className={styles.team}>Insights & Analytics Team</h3>
           <span>Jan 2021 - Oct 2021</span>
-          <List>
+          <ul className={styles.list}>
             <li>
               Built the frontend of a data dashboard app that allows an agent to
               generate insightful reports for their clients to better understand
@@ -153,23 +104,23 @@ const Resume = () => {
               Drove decisions on which graphics libraries to use while
               collaborating with with UX designers, PMs, and other engineers.
             </li>
-          </List>
+          </ul>
           <span>
             Skills: TypeScript, JavaScript, React, HTML/CSS, Python, Git
           </span>
-        </Content>
-      </Card>
-      <Card>
-        <Content>
-          <Header>
+        </div>
+      </div>
+      <div className={styles.card}>
+        <div className={styles.content}>
+          <h2 className={styles.header}>
             Junior Software Engineer @ <a href="https://vantor.com/">Vantor</a>
-          </Header>
+          </h2>
           <span>
             Geospatial intelligence. Formerly known as Maxar Technologies.
           </span>
-          <Team>Engineering Team</Team>
+          <h3 className={styles.team}>Engineering Team</h3>
           <span>Aug 2018 - Dec 2020</span>
-          <List>
+          <ul className={styles.list}>
             <li>
               Prototyped a modular framework with chained algorithms to process
               raw radar data into viewable satellite photos.
@@ -183,29 +134,29 @@ const Resume = () => {
               Crafted satellite-related web widgets as part of a contract
               project.
             </li>
-          </List>
+          </ul>
           <span>Skills: C++, Python, Java, Vue, JavaScript</span>
-        </Content>
-      </Card>
-      <Card>
-        <Content>
-          <Header>
+        </div>
+      </div>
+      <div className={styles.card}>
+        <div className={styles.content}>
+          <h2 className={styles.header}>
             Global Data Insights and Analytics Intern @{" "}
             <a href="https://www.ford.com">Ford</a>
-          </Header>
-          <Team>Ford Credit, Pricing Analytics Team</Team>
+          </h2>
+          <h3 className={styles.team}>Ford Credit, Pricing Analytics Team</h3>
           <span>May 2017 - Aug 2017</span>
-          <List>
+          <ul className={styles.list}>
             <li>
               Designed an interactive dashboard to visualize the effect of cash
               incentives for the marketing team to gain a better understanding
               of historical financing trends.
             </li>
-          </List>
+          </ul>
           <span>Skills: QlikView, SAS (Statistical Analysis System)</span>
-        </Content>
-      </Card>
-    </Page>
+        </div>
+      </div>
+    </div>
   );
 };
 

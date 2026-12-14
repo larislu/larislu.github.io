@@ -33,11 +33,11 @@ const Home = () => {
           <div className={styles.description}>
             <div>
               <div>
-                <h1>hi! i'm larissa.</h1>
+                <h1>hello, i'm larissa</h1>
               </div>
-              <h2 className={styles.subHeader}>engineer && designer</h2>
+              <h2 className={styles.subHeader}>frontend software engineer</h2>
               <span>
-                I sit in the Venn diagram between engineering and design. My
+                I sit in the Venn diagram between engineering and UX design. My
                 passion is making accessible products with an effortless user
                 experience, regardless of complexity under the surface.
               </span>

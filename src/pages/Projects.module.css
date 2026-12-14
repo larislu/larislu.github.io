@@ -1,0 +1,66 @@
+.page {
+  padding: 1em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.45em;
+  text-align: center;
+}
+
+.card {
+  background-color: var(--card);
+  box-shadow: 0px 1px 5px var(--shadow);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  max-width: 800px;
+  text-align: start;
+
+  @media print {
+    width: 730px;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+.polycamProjects {
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
+}
+
+.otherProjects {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+.footer {
+  font-size: 14px;
+  line-height: 18px;
+  text-align: start;
+  max-width: 800px;
+
+  @media print {
+    width: 725px;
+    display: block;
+    margin: 0 auto;
+  }
+}
+
+.github {
+  padding: 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.printOnly {
+  display: none;
+
+  @media print {
+    display: block;
+    width: 725px;
+    text-align: start;
+  }
+}
