@@ -13,10 +13,6 @@
 }
 
 .card {
-  background-color: var(--card);
-  box-shadow: 0px 1px 5px var(--shadow);
-  border-radius: 8px;
-  display: flex;
   flex-direction: column;
   max-width: 1000px;
   margin-block: 1em;

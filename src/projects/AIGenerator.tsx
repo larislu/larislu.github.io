@@ -7,6 +7,7 @@ import {
 } from "@remixicon/react";
 import ModelGeneratorImage from "../assets/projects/model-generator-image.png";
 import { useFullWindow } from "../components/ProjectImages";
+import { ZoomableImage } from "../components/ZoomableImage";
 import styles from "./projects.module.css";
 import aiStyles from "./AIGenerator.module.css";
 
@@ -36,7 +37,7 @@ const AIGenerator = () => {
       {isFullSized ? (
         <div className={aiStyles.imageRow}>
           <>
-            <img
+            <ZoomableImage
               className={aiStyles.image}
               src={ModelGeneratorImage}
               alt="AI Model Generator in Scenes"

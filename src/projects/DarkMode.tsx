@@ -6,7 +6,12 @@ import styles from "./projects.module.css";
 const DarkMode = () => {
   return (
     <>
-      <ProjectImages image1={DarkModeTokens} image2={DarkModeSettings} />
+      <ProjectImages
+        image1={DarkModeTokens}
+        alt1="Dark mode color tokens"
+        image2={DarkModeSettings}
+        alt2="Dark mode setting in the app"
+      />
       <div className={styles.content}>
         <h3 className={styles.header}>Polycam Dark Mode</h3>
         <div className={styles.text}>

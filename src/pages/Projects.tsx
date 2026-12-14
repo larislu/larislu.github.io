@@ -1,4 +1,5 @@
 import NavBarSpacer from "../components/NavBarSpacer";
+import { Card } from "../components/Card";
 import AIGenerator from "../projects/AIGenerator";
 import DarkMode from "../projects/DarkMode";
 import DemoCaptures from "../projects/DemoCaptures";
@@ -17,21 +18,21 @@ const Projects = () => {
       </div>
       <h2>polycam design projects</h2>
       <div className={styles.polycamProjects}>
-        <div className={styles.card}>
+        <Card className={styles.card}>
           <AIGenerator />
-        </div>
-        <div className={styles.card}>
+        </Card>
+        <Card className={styles.card}>
           <DarkMode />
-        </div>
-        <div className={styles.card}>
+        </Card>
+        <Card className={styles.card}>
           <DemoCaptures />
-        </div>
+        </Card>
       </div>
       <h2>other fun projects</h2>
       <div className={styles.otherProjects}>
-        <div className={styles.card}>
+        <Card className={styles.card}>
           <MBot />
-        </div>
+        </Card>
         {/* <div className={styles.footer}>
           {`(Also, one of my projects is creating this website from scratch with React! This page has a different experience on desktop vs mobile. It's also printable as a PDF. Check it out if you're curious.)`}{" "}
           <a className={styles.github} href="https://github.com/larislu/larislu.github.io">

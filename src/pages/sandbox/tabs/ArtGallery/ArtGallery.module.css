@@ -1,0 +1,52 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  max-width: 700px;
+  text-align: center;
+}
+
+.header {
+  align-self: center;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 1em;
+  padding-bottom: 16px;
+}
+
+/* Fit the button to its image, so the zoom badge sits on the image's corner. */
+.row .zoom {
+  flex: 0 1 auto;
+}
+
+/* ---------- Carousel ---------- */
+
+/* Slides keep each image's own width instead of filling the row. Spacing is
+   padding on the slides (offset by the track's margin) rather than gap, so
+   looping stays even. The block padding leaves room for the image shadows. */
+.track {
+  margin-left: -1em;
+}
+
+.slide.slide {
+  flex: 0 0 auto;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 6px 0 16px 1em;
+}
+
+.slide .image {
+  max-width: 100%;
+  height: auto;
+}
+
+.image {
+  max-height: 400px;
+  border-radius: 8px;
+  object-fit: contain;
+  min-width: 0;
+  box-shadow: 0px 1px 5px var(--shadow);
+}

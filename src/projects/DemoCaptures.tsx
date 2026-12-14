@@ -6,7 +6,12 @@ import styles from "./projects.module.css";
 const DemoCaptures = () => {
   return (
     <>
-      <ProjectImages image1={DemoTooltip} image2={DemoLibrary} />
+      <ProjectImages
+        image1={DemoTooltip}
+        alt1="Tooltip on a demo capture"
+        image2={DemoLibrary}
+        alt2="Demo captures in the library"
+      />
       <div className={styles.content}>
         <h3 className={styles.header}>Demo Captures</h3>
         <span>

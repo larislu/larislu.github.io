@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
-import useEmblaCarousel from "embla-carousel-react";
-import { RiArrowLeftLine, RiArrowRightLine } from "@remixicon/react";
+import { useEffect, useState } from "react";
+import { ImageCarousel } from "./ImageCarousel";
+import { ZoomableImage } from "./ZoomableImage";
 import styles from "./ProjectImages.module.css";
 
 const BREAKPOINT = 800;
@@ -28,46 +28,29 @@ export const useFullWindow = () => {
 const ProjectImages = ({
   image1,
   image2,
+  alt1,
+  alt2,
 }: {
   image1: string;
   image2: string;
+  alt1: string;
+  alt2: string;
 }) => {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
   const isFullSized = useFullWindow();
 
   return isFullSized ? (
     <div className={styles.imageRow}>
-      <img src={image1} className={styles.img} />
-      <img src={image2} className={styles.img} />
+      <ZoomableImage src={image1} alt={alt1} className={styles.img} />
+      <ZoomableImage src={image2} alt={alt2} className={styles.img} />
     </div>
   ) : (
-    <div className={styles.embla}>
-      <div ref={emblaRef} className={styles.emblaViewport}>
-        <div className={styles.emblaContainer}>
-          <div className={styles.emblaSlide}>
-            <img src={image1} className={styles.img} />
-          </div>
-          <div className={styles.emblaSlide}>
-            <img src={image2} className={styles.img} />
-          </div>
-        </div>
-      </div>
-
-      <div className={styles.buttons}>
-        <button
-          className={styles.button}
-          onClick={() => emblaApi?.scrollPrev()}
-        >
-          <RiArrowLeftLine size={16} />
-        </button>
-        <button
-          className={styles.button}
-          onClick={() => emblaApi?.scrollNext()}
-        >
-          <RiArrowRightLine size={16} />
-        </button>
-      </div>
-    </div>
+    <ImageCarousel
+      images={[
+        { src: image1, alt: alt1 },
+        { src: image2, alt: alt2 },
+      ]}
+      imageClassName={styles.img}
+    />
   );
 };
 

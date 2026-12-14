@@ -1,4 +1,5 @@
 import NavBarSpacer from "../components/NavBarSpacer";
+import { Card } from "../components/Card";
 import styles from "./Resume.module.css";
 
 const Resume = () => {
@@ -14,7 +15,7 @@ const Resume = () => {
           View as PDF
         </a>
       </div>
-      <div className={styles.card}>
+      <Card className={styles.card}>
         <div className={styles.content}>
           <h2 className={styles.header}>
             Software Engineer @ <a href="https://poly.cam/">Polycam</a>
@@ -62,8 +63,8 @@ const Resume = () => {
             Git
           </span>
         </div>
-      </div>
-      <div className={styles.card}>
+      </Card>
+      <Card className={styles.card}>
         <div className={styles.content}>
           <h2 className={styles.header}>
             Software Engineer @ <a href="https://www.compass.com/">Compass</a>
@@ -109,8 +110,8 @@ const Resume = () => {
             Skills: TypeScript, JavaScript, React, HTML/CSS, Python, Git
           </span>
         </div>
-      </div>
-      <div className={styles.card}>
+      </Card>
+      <Card className={styles.card}>
         <div className={styles.content}>
           <h2 className={styles.header}>
             Junior Software Engineer @ <a href="https://vantor.com/">Vantor</a>
@@ -137,8 +138,8 @@ const Resume = () => {
           </ul>
           <span>Skills: C++, Python, Java, Vue, JavaScript</span>
         </div>
-      </div>
-      <div className={styles.card}>
+      </Card>
+      <Card className={styles.card}>
         <div className={styles.content}>
           <h2 className={styles.header}>
             Global Data Insights and Analytics Intern @{" "}
@@ -155,7 +156,7 @@ const Resume = () => {
           </ul>
           <span>Skills: QlikView, SAS (Statistical Analysis System)</span>
         </div>
-      </div>
+      </Card>
     </div>
   );
 };

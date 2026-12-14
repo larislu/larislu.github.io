@@ -3,6 +3,7 @@ import styles from "./Sandbox.module.css";
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import NavBarSpacer from "../../components/NavBarSpacer";
+import { Card } from "../../components/Card";
 import { toolComponents } from "./tabs";
 import { defaultToolId, isToolId, toolList } from "./toolList";
 import { TOOLBOX_ROOT_ID } from "./toolboxRoot";
@@ -59,10 +60,10 @@ const Sandbox = () => {
           </div>
         </div>
       </div>
-      <div className={styles.card}>
+      <Card className={styles.card}>
         <h2>{label}</h2>
         <Tool />
-      </div>
+      </Card>
     </div>
   );
 };

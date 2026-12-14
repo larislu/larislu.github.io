@@ -10,8 +10,9 @@ import {
   RiArrowDownSLine,
   RiHome4Line,
   RiPagesLine,
-  RiPaletteLine,
+  RiPencilRulerLine,
   RiFolderImageLine,
+  RiGamepadLine,
 } from "@remixicon/react";
 import styles from "./NavBar.module.css";
 import { ThemeToggle } from "./ThemeToggle";
@@ -21,7 +22,7 @@ const enum Page {
   home = "home",
   resume = "resume",
   projects = "projects",
-  artwork = "artwork",
+  sandbox = "sandbox",
 }
 
 type PageInfo = {
@@ -46,14 +47,14 @@ const Info: Record<Page, PageInfo> = {
     route: "projects",
     icon: <RiFolderImageLine />,
   },
-  artwork: {
+  sandbox: {
     name: "Sandbox",
     route: "sandbox",
-    icon: <RiPaletteLine />,
+    icon: <RiGamepadLine />,
   },
 };
 
-const pages = [Page.home, Page.resume, Page.projects, Page.artwork];
+const pages = [Page.home, Page.resume, Page.projects, Page.sandbox];
 
 // The Sandbox entry opens a menu of its tools instead of going straight to it.
 const SandboxMenu = ({ active }: { active: boolean }) => {
@@ -81,7 +82,7 @@ const SandboxMenu = ({ active }: { active: boolean }) => {
     };
   }, [open]);
 
-  const info = Info[Page.artwork];
+  const info = Info[Page.sandbox];
 
   return (
     <li
@@ -139,7 +140,7 @@ const NavBar = () => {
       <nav>
         <ul className={styles.links}>
           {pages.map((page) =>
-            page === Page.artwork ? (
+            page === Page.sandbox ? (
               <SandboxMenu
                 key={Info[page].name}
                 active={currentPage === Info[page].route}

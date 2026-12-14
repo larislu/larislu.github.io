@@ -7,7 +7,12 @@ import styles from "./projects.module.css";
 const MBot = () => {
   return (
     <>
-      <ProjectImages image1={MBot1} image2={MBot2} />
+      <ProjectImages
+        image1={MBot1}
+        alt1="Operator Assistant MBot"
+        image2={MBot2}
+        alt2="Operator Assistant MBot"
+      />
       <div className={styles.content}>
         <h3 className={styles.header}>Operator Assistant MBot</h3>
         <div className={styles.text}>

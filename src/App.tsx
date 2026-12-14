@@ -5,12 +5,12 @@ import {
   Route,
   Routes,
   Router,
+  Navigate,
   useSearchParams,
 } from "react-router-dom";
 import Home from "./pages/Home";
 import Resume from "./pages/Resume";
 import Projects from "./pages/Projects";
-import Artwork from "./pages/Artwork";
 import NavBar from "./components/NavBar";
 import Sandbox from "./pages/sandbox/Sandbox";
 
@@ -35,11 +35,8 @@ function App() {
       case "projects":
         return <Projects />;
       case "artwork":
-        return (
-          <Suspense fallback={null}>
-            <Artwork />
-          </Suspense>
-        );
+        // The old Artwork page is now the sandbox's Art Gallery tool.
+        return <Navigate to="/?page=sandbox&tool=art-gallery" replace />;
       case "sandbox":
         return <Sandbox />;
       default:

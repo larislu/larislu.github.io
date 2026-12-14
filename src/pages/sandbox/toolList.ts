@@ -8,6 +8,7 @@ export const toolList: readonly ToolInfo[] = [
   { id: "font-compare", label: "Font Compare" },
   { id: "game-backlog", label: "Game Backlog" },
   { id: "book-backlog", label: "Book Backlog" },
+  { id: "art-gallery", label: "Art Gallery" },
   { id: "tic-tac-toe", label: "Tic-Tac-Toe", hidden: true },
 ];
 
