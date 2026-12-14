@@ -26,6 +26,7 @@ const MBot = () => {
             className={styles.moreInfo}
             href="https://www.youtube.com/watch?v=YuvRwL5f_TE"
             target="_blank"
+            rel="noreferrer"
           >
             More info <RiArrowRightDoubleLine size={16} />
           </a>

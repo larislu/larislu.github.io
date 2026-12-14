@@ -31,26 +31,6 @@
   gap: 1em;
 }
 
-.footer {
-  font-size: 14px;
-  line-height: 18px;
-  text-align: start;
-  max-width: 800px;
-
-  @media print {
-    width: 725px;
-    display: block;
-    margin: 0 auto;
-  }
-}
-
-.github {
-  padding: 6px 0;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
 .printOnly {
   display: none;
 

@@ -1,10 +1,3 @@
-import useEmblaCarousel from "embla-carousel-react";
-import {
-  RiArrowLeftLine,
-  RiArrowRightLine,
-  RiSkipLeftLine,
-  RiSkipRightLine,
-} from "@remixicon/react";
 import ModelGeneratorImage from "../assets/projects/model-generator-image.png";
 import { useFullWindow } from "../components/ProjectImages";
 import { ZoomableImage } from "../components/ZoomableImage";

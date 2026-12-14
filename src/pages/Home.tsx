@@ -1,4 +1,3 @@
-import ProfilePicture from "../assets/profile-image.jpg";
 import Hanfu from "../assets/hanfu.png";
 import { RiGithubFill, RiLinkedinBoxFill, RiMailFill } from "@remixicon/react";
 import NavBarSpacer from "../components/NavBarSpacer";
@@ -51,7 +50,7 @@ const Home = () => {
           <img
             className={styles.image}
             src={Hanfu}
-            alt="Photo of myself in a hanfu with cherry blossoms on the side."
+            alt="Myself in a hanfu with cherry blossoms on the side."
           />
           <div className={styles.mobileOnly}>{SocialButtons}</div>
         </div>

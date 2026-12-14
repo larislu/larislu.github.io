@@ -30,7 +30,7 @@ export interface RowAction {
 }
 
 export type SortKey = 'name' | 'medium' | 'yearAdded'
-export type SortDirection = 'asc' | 'desc'
+type SortDirection = 'asc' | 'desc'
 
 export interface SortState {
   key: SortKey

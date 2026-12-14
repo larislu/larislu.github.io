@@ -1,6 +1,6 @@
 /// <reference types="react-scripts" />
 
-// Plain (non-module) stylesheets imported for their side effects, e.g. import "./toolbox.css".
+// Plain (non-module) stylesheets imported for their side effects, e.g. import "./index.css".
 // Newer TypeScript checks side-effect imports (noUncheckedSideEffectImports) and
 // react-scripts only declares *.module.css.
 declare module "*.css";

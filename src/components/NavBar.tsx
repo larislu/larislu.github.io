@@ -1,16 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
-import {
-  BrowserRouter,
-  Route,
-  Link,
-  Routes,
-  useSearchParams,
-} from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import {
   RiArrowDownSLine,
   RiHome4Line,
   RiPagesLine,
-  RiPencilRulerLine,
   RiFolderImageLine,
   RiGamepadLine,
 } from "@remixicon/react";

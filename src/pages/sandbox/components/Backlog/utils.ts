@@ -64,7 +64,7 @@ export function itemYear(item: BacklogItem, field: YearField): number {
 }
 
 // Changes that set the item's year. A completed date keeps its month and day.
-export function yearChanges(item: BacklogItem, field: YearField, year: number): ItemChanges {
+function yearChanges(item: BacklogItem, field: YearField, year: number): ItemChanges {
   if (field === 'yearAdded') return { yearAdded: year }
   return { completedOn: `${year}-${item.completedOn?.slice(5) ?? '01-01'}` }
 }

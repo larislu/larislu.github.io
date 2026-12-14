@@ -5,7 +5,6 @@ import DarkMode from "../projects/DarkMode";
 import DemoCaptures from "../projects/DemoCaptures";
 import MBot from "../projects/MBot";
 import styles from "./Projects.module.css";
-// import { RiGithubLine, RiLinkedinBoxFill, RiMailFill } from "@remixicon/react";
 
 const Projects = () => {
   return (
@@ -33,13 +32,6 @@ const Projects = () => {
         <Card className={styles.card}>
           <MBot />
         </Card>
-        {/* <div className={styles.footer}>
-          {`(Also, one of my projects is creating this website from scratch with React! This page has a different experience on desktop vs mobile. It's also printable as a PDF. Check it out if you're curious.)`}{" "}
-          <a className={styles.github} href="https://github.com/larislu/larislu.github.io">
-            <RiGithubLine size={18} />
-            GitHub
-          </a>
-        </div> */}
       </div>
     </div>
   );

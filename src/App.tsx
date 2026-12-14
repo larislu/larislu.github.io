@@ -1,13 +1,4 @@
-import React, { lazy, Suspense } from "react";
-import {
-  BrowserRouter,
-  HashRouter,
-  Route,
-  Routes,
-  Router,
-  Navigate,
-  useSearchParams,
-} from "react-router-dom";
+import { Navigate, useSearchParams } from "react-router-dom";
 import Home from "./pages/Home";
 import Resume from "./pages/Resume";
 import Projects from "./pages/Projects";

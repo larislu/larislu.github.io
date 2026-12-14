@@ -1,4 +1,3 @@
-import "./toolbox.css";
 import styles from "./Sandbox.module.css";
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -20,17 +19,6 @@ const Sandbox = () => {
   const label = toolList.find((t) => t.id === activeId)?.label;
   const [aboutOpen, setAboutOpen] = useState(false);
 
-  // return (
-  //   <div id={TOOLBOX_ROOT_ID} className="toolbox">
-  //     <NavBarSpacer />
-  //     <h1>tool sandbox</h1>
-  //     <div className={styles.app}>
-  //       <main>
-  //         <Tool />
-  //       </main>
-  //     </div>
-  //   </div>
-  // );
   return (
     <div id={TOOLBOX_ROOT_ID} className={styles.page}>
       <NavBarSpacer />

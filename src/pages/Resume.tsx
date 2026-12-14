@@ -10,6 +10,7 @@ const Resume = () => {
         <h1>resume</h1>
         <a
           target="_blank"
+          rel="noreferrer"
           href="https://drive.google.com/file/d/10LWTCsZbNqKGp9IX8icex26FPBN7XRQJ/view?usp=sharing"
         >
           View as PDF
