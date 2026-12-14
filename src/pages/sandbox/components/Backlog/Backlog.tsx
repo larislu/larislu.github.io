@@ -220,8 +220,10 @@ export default function Backlog({ config }: BacklogProps) {
             emptyMessage={`No deleted ${many} match the filter.`}
             onUpdate={updateItem}
           />
+          <p className={styles.label}>
+            Everything is stored locally on the browser.
+          </p>
         </section>
-        <div>Everything is stored locally on the browser.</div>
       </MediumOptionsContext.Provider>
     </BacklogConfigContext.Provider>
   );
